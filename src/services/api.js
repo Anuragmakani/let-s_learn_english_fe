@@ -1,6 +1,8 @@
 import axios from 'axios';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+// In production '/api' is proxied to the backend by vercel.json, which avoids CORS.
+const API_URL =
+  import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000/api' : '/api');
 const TOKEN_KEY = 'dict_token';
 
 export const tokenStore = {
@@ -35,6 +37,6 @@ api.interceptors.response.use(
 );
 
 // Uploaded files are stored as server-relative paths.
-export const assetUrl = (url) => (url?.startsWith('/') ? new URL(url, API_URL).href : url);
+export const assetUrl = (url) => (url?.startsWith('/') ? new URL(url, new URL(API_URL, window.location.origin)).href : url);
 
 export default api;
