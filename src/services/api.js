@@ -1,8 +1,10 @@
 import axios from 'axios';
 
-// In production '/api' is proxied to the backend by vercel.json, which avoids CORS.
-const API_URL =
-  import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000/api' : '/api');
+// Production always uses '/api', which vercel.json proxies to the backend (avoids CORS).
+// VITE_API_URL only applies in local development.
+const API_URL = import.meta.env.DEV
+  ? import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+  : '/api';
 const TOKEN_KEY = 'dict_token';
 
 export const tokenStore = {
